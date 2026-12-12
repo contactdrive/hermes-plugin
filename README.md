@@ -21,3 +21,7 @@ The agent can do only what you granted and what your ContactDrive role allows. I
 - `skills/contactdrive/`: when to use ContactDrive, how to treat CRM text, and the rules that avoid duplicate contacts and invented fields. Load it with `skill_view("contactdrive:contactdrive")`.
 
 The workflows themselves (relationship review, meeting prep, outreach lists, logging a conversation) are served by the MCP server as prompts, so they stay in step with the tools without a plugin update.
+
+## License
+
+This package is licensed under the [Apache License 2.0](LICENSE). The license covers the files in this repository only. The ContactDrive service it connects to is proprietary and governed by ContactDrive's terms of service, and the license grants no right to use the ContactDrive name or trademarks.
