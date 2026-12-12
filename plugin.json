@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "contactdrive",
+  "version": "1.0.0",
+  "description": "ContactDrive relationship CRM: search, query and update contacts, log activity, and run relationship workflows from your agent. Connects to ContactDrive's hosted MCP server; you sign in with your own ContactDrive account and pick a workspace.",
+  "author": {
+    "name": "ContactDrive",
+    "url": "https://contactdrive.io"
+  },
+  "homepage": "https://contactdrive.io",
+  "repository": "https://github.com/contactdrive/hermes-plugin",
+  "keywords": ["crm", "contacts", "relationships", "activity", "outreach", "mcp"]
+}
