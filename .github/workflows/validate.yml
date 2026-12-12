@@ -1,0 +1,33 @@
+name: Validate package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The Agent Plugins spec repo at a fixed commit, so a schema change upstream
+  # cannot fail or pass this check without a deliberate bump here.
+  SPEC_REF: a22c4937fb463d79e4a9d361580aa56d2116a631
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install validator dependencies
+        run: pip install "jsonschema>=4.18,<5" "pyyaml>=6,<7"
+      - name: Fetch Agent Plugins 1.0.0 schemas
+        run: |
+          mkdir -p "$RUNNER_TEMP/schemas"
+          for name in plugin mcp; do
+            curl -fsSL "https://raw.githubusercontent.com/agentplugins/agent-plugins-spec/$SPEC_REF/schemas/1.0.0/$name.schema.json" -o "$RUNNER_TEMP/schemas/$name.schema.json"
+          done
+      - name: Validate plugin.json, mcp.json and skills
+        run: python .github/scripts/validate_package.py . "$RUNNER_TEMP/schemas"
