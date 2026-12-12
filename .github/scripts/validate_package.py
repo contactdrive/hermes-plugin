@@ -3,7 +3,8 @@
 Checks plugin.json and mcp.json against the spec's own JSON schemas, that both
 target the same spec version, that every MCP server is a remote HTTPS entry
 with no headers (credentials are client-managed, never shipped here), and that
-every skill's SKILL.md frontmatter names its own directory.
+every skill's SKILL.md frontmatter names its own directory and follows the
+Agent Skills field rules Hermes enforces.
 
 Usage: validate_package.py <package-root> <schema-dir>
 """
@@ -69,6 +70,19 @@ def main(root: Path, schemas: Path) -> list[str]:
             errors.append(f"{skill_md.relative_to(root)}: name must be 1-64 lowercase letters, digits and single hyphens")
         if not isinstance(desc, str) or not desc.strip() or len(desc) > 1024:
             errors.append(f"{skill_md.relative_to(root)}: description must be 1-1024 characters")
+        # The rest mirrors the Agent Skills frontmatter rules Hermes applies. A
+        # violation does not fail `hermes plugins validate`; it prints a warning
+        # and the skill is silently not loaded, which shipped once in 1.0.1.
+        meta_map = meta.get("metadata")
+        if "metadata" in meta and not (
+            isinstance(meta_map, dict) and all(isinstance(k, str) and isinstance(v, str) for k, v in meta_map.items())
+        ):
+            errors.append(f"{skill_md.relative_to(root)}: metadata must map string keys to string values (quote numbers, no nesting)")
+        for field in ("license", "allowed-tools"):
+            if field in meta and not isinstance(meta[field], str):
+                errors.append(f"{skill_md.relative_to(root)}: {field} must be a string")
+        if "compatibility" in meta and not (isinstance(meta["compatibility"], str) and 1 <= len(meta["compatibility"]) <= 500):
+            errors.append(f"{skill_md.relative_to(root)}: compatibility must be a string of 1 to 500 characters")
 
     if plugin is not None and not errors:
         print(f"{plugin['name']} {plugin.get('version', '')}: package is valid")

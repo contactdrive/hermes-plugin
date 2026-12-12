@@ -1,11 +1,10 @@
 ---
 name: contactdrive
 description: Work in a ContactDrive workspace (a relationship CRM) through the contactdrive MCP server. Use when the user asks about their contacts, who they know, who has gone quiet, logging a call or meeting, building an outreach list, or prepping for a conversation.
-version: 1.0.0
-author: ContactDrive
+license: Apache-2.0
 metadata:
-  hermes:
-    tags: [CRM, Contacts, Relationships, Productivity]
+  version: "1.0.2"
+  author: ContactDrive
 ---
 
 # ContactDrive
@@ -16,7 +15,9 @@ ContactDrive is a relationship CRM. This plugin connects to ContactDrive's hoste
 
 The server uses OAuth. The user signs in with their own ContactDrive account, picks one workspace, and approves the scopes the agent may use. Nothing is stored in this plugin.
 
-- If a call fails asking for sign-in, tell the user to run `hermes mcp login contactdrive` in a terminal. Do not ask them for a password, API key or token.
+- If the `contactdrive` tools are missing or a call fails asking for sign-in, tell the user to run this in a terminal (not inside an agent session):
+  `hermes mcp add contactdrive --url https://mcp.contactdrive.io/mcp --auth oauth`
+  If they have already added it, `hermes mcp login contactdrive` signs in again. Do not ask them for a password, API key or token.
 - The tools you can see are exactly what the user granted. If a tool you need is missing, say which capability is missing and that they can sign in again to grant it. Do not describe steps you cannot take.
 - One sign-in is one workspace. To work in another workspace, the user signs in again and picks it.
 

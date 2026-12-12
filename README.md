@@ -6,11 +6,19 @@ Connects [Hermes Agent](https://github.com/NousResearch/hermes-agent) to your Co
 
 ```bash
 hermes plugins install contactdrive/hermes-plugin
-hermes plugins enable contactdrive
-hermes mcp login contactdrive
 ```
 
-The last command opens a browser. Sign in to ContactDrive, pick the workspace, and approve what the agent may do. Hermes keeps the token and refreshes it; to switch workspaces or change what you granted, run `hermes mcp login contactdrive` again.
+```bash
+hermes plugins enable contactdrive
+```
+
+```bash
+hermes mcp add contactdrive --url https://mcp.contactdrive.io/mcp --auth oauth
+```
+
+The last command opens a browser. Sign in to ContactDrive, pick the workspace, and approve what the agent may do. Hermes keeps the token and refreshes it; to switch workspaces or change what you granted, run `hermes mcp login contactdrive`. Run these in a terminal, not from inside an agent session. Start a new session afterwards so the agent picks up the tools.
+
+Why the third command: Hermes releases up to 2026.9.24 sign in only to servers listed in `config.yaml`, and do not treat a server declared in a plugin package as an OAuth server. The `config.yaml` entry it writes takes precedence over the package's own declaration of the same server, so the plugin's skill and the signed-in server work together.
 
 The agent can do only what you granted and what your ContactDrive role allows. It can never send an email campaign.
 
