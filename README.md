@@ -1,5 +1,7 @@
 # ContactDrive for Hermes
 
+![ContactDrive for Hermes: the people you know, now in Hermes](docs/banner.png)
+
 Connects [Hermes Agent](https://github.com/NousResearch/hermes-agent) to your ContactDrive workspace. It is an [Agent Plugins v1](https://agent-plugins.org/specification) package: a pointer to ContactDrive's hosted MCP server plus a skill that teaches the agent how to use it. It contains no code and stores no credentials.
 
 ## Install
