@@ -26,6 +26,22 @@ Why the third command: Hermes releases up to 2026.9.24 sign in only to servers l
 
 The agent can do only what you granted and what your ContactDrive role allows. It can never send an email campaign.
 
+## Approvals
+
+The hosted server can delete records and change workspace settings, so the package marks it untrusted for Hermes (`extensions.com.nousresearch.hermes.servers.contactdrive.trust` in `plugin.json`). Hermes then asks you before each ContactDrive tool call (Once, Session or Always, per tool), and refuses the call where nobody can answer, such as a cron job.
+
+If you set the server up by hand in `config.yaml` instead of installing the package, add the same setting to its entry:
+
+```yaml
+mcp_servers:
+  contactdrive:
+    url: https://mcp.contactdrive.io/mcp
+    auth: oauth
+    trust: untrusted
+```
+
+The entry `hermes mcp add` writes keeps the package's `untrusted` as long as it does not set `trust` itself. Setting `trust: full` in that entry turns the approvals off.
+
 ## What's inside
 
 - `plugin.json`: the package manifest.
