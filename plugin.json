@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "contactdrive",
-  "version": "1.0.5",
-  "description": "ContactDrive relationship CRM: search, query and update contacts, log activity, and run relationship workflows from your agent. Connects to ContactDrive's hosted MCP server; you sign in with your own ContactDrive account and pick a workspace.",
+  "version": "1.0.6",
+  "description": "ContactDrive relationship CRM: search, query and update contacts, log activity, and run relationship workflows from your agent. Connects to ContactDrive's hosted MCP server; you sign in with your own ContactDrive account and choose which workspaces to authorize.",
   "author": {
     "name": "ContactDrive",
     "url": "https://contactdrive.io"
