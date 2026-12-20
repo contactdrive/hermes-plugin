@@ -48,7 +48,7 @@ The entry `hermes mcp add` writes keeps the package's `untrusted` as long as it 
 - `mcp.json`: the hosted server, `https://mcp.contactdrive.io/mcp`.
 - `skills/contactdrive/`: when to use ContactDrive, how to treat CRM text, and the rules that avoid duplicate contacts and invented fields. Load it with `skill_view("contactdrive:contactdrive")`.
 
-The workflows themselves (relationship review, meeting prep, outreach lists, logging a conversation) are served by the MCP server as prompts, so they stay in step with the tools without a plugin update.
+The skill includes all four workflows for relationship review, meeting prep, outreach lists and conversation logging. You can review their [instructions](skills/contactdrive/SKILL.md#bundled-workflows) in the installed revision. The skill uses the hosted MCP tools for CRM operations and does not fetch or follow remote workflow prompts.
 
 ## License
 
